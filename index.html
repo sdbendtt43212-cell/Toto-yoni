@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عام جديد معك ياجمل اعوامي❣️☹️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px;
+      background: #f6efe9;
+      color: #463834;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .box {
+      width: 100%;
+      max-width: 440px;
+      background: #fdf9f6;
+      border: 1px solid #e7d9cf;
+      border-radius: 26px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(70, 56, 52, 0.08);
+    }
+    .lock {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: #efe2d8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .note { margin: 0 0 6px; font-size: 13px; color: #8c7872; }
+    h1 { margin: 0 0 8px; font-size: 23px; line-height: 1.5; }
+    .desc { margin: 0 0 22px; font-size: 14px; line-height: 1.7; color: #7c6963; }
+    .timer {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .cell {
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid #e7d9cf;
+      border-radius: 16px;
+      padding: 12px 4px;
+    }
+    .num { font-size: 22px; font-weight: 700; color: #b2746b; }
+    .lbl { font-size: 12px; color: #8c7872; margin-top: 3px; }
+    .btn {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 16px;
+      background: #b8776e;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
+    }
+    .foot { margin: 16px 0 0; font-size: 12px; color: #8c7872; }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 25, 23, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .overlay.show { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #fdf9f6;
+      border: 1px solid #e7d9cf;
+      border-radius: 24px;
+      padding: 24px 20px;
+      text-align: right;
+    }
+    .sheet h2 { margin: 0 0 12px; font-size: 20px; color: #b2746b; }
+    .msg {
+      margin: 0 0 18px;
+      font-size: 15px;
+      line-height: 2;
+      white-space: pre-line;
+    }
+    .song {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border-radius: 14px;
+      background: #f1e5dc;
+      color: #463834;
+      text-decoration: none;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .close-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 14px;
+      border: 1px solid #dfd0c5;
+      background: #fff;
+      color: #463834;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="lock">🔒</div>
+    <p class="note">لن تُفتح الرسائل إلا في موعدها</p>
+    <h1>عام جديد معك ياجمل اعوامي❣️☹️</h1>
+    <p class="desc">كل رسالة هنا تنتظر منتصف الليل، لتبدأ سنتك الجديدة بكلمات كُتبت لكِ وحدك.</p>
+
+    <div class="timer">
+      <div class="cell"><div class="num" id="d">00</div><div class="lbl">يوم</div></div>
+      <div class="cell"><div class="num" id="h">00</div><div class="lbl">ساعة</div></div>
+      <div class="cell"><div class="num" id="m">00</div><div class="lbl">دقيقة</div></div>
+      <div class="cell"><div class="num" id="s">00</div><div class="lbl">ثانية</div></div>
+    </div>
+
+    <button class="btn" id="openLetter" type="button" disabled>افتحي الرسالة يا أجمل توتو💘</button>
+    <p class="foot">صُنعت بمحبة 🤍 for toto</p>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="sheet">
+      <h2>إلى توتو ❣️</h2>
+      <p class="msg">توتو حبيبتي واختي وصاحبتي اللي ماتتعوض واحنا نودع عام ونستقبل ٢٠٢٧ حسيت ان الكلام ما يكفي عشان اوصف لك قد ايش وجودك بحياتي فرق معي وصار جزء اساسي ما يتجزا من يومي وتفاصيلي انتي فعلا احلى من تعرفت عليه بحياتي كلها وشي مستحيل اندم عليه لو تمر سنين عمر طويله بالعكس كل يوم يمر يزيد يقيني ان معرفتك هي اجمل صدفه واكبر مكسب لي تمر الايام والشهور وتتغير اشياء كثير حوالينا بس تبقين انتي الشخص الثابت والامان اللي ارجع له بكل وقت في فرحي قبل ضيقتي وفي ضعفي قبل قوتي احبك مرره واحب عفويتك وروحك الحلوه وقلبك الطيب اللي دايما يحتويني ويفهمني من نظره ويهون علي كل صعب مهما كان ثقيل دخلت ٢٠٢٧ وانا كلي امتنان وحمد لله انك صحبتي واختي اللي ما جابتها امي ومطمنه ومرتاحه ان ايامي الجايه بتكون حلوه وخفيفه دامك جنبي صداقتنا بالنسبه لي مو مجرد علاقه عابره هي بيت وراحه بال وشي كبير افتخر فيه قدام الكل واتمنى الكل يلقى لو نص طيبتك ووفاك يا رب يكون عام خير وسعاده وتوفيق ورزق واسع عليك وتتحقق فيها كل احلامك وطموحاتك اللي دايما تسولفين لي عنها ويبعد عنك ربي كل هم وضيق وناس ما تستاهل قلبك النظيف ونظل دايما يد بيد نكبر سوا ونضحك من قلب ونصنع ذكريات حلوه ما تنسى والله لا يغير علينا ولا يفرق بينا ولا يحرمني من وجودك بحياتي العمر كله كل عام وانتي بخير وصحه وعافيه يا اغلى توتو بالدنيا وكل عام وانا احبك اكثر من اللي قبله❣️</p>
+      <a class="song" href="https://youtu.be/fJeuVC5PTUI?si=RkiDtiATl4bFu9-M" target="_blank" rel="noopener noreferrer">🎵 اسمعي الأغنية على يوتيوب</a>
+      <button class="close-btn" id="closeLetter" type="button">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    var targetTime = new Date(2027, 0, 1, 0, 0, 0).getTime();
+    var openBtn = document.getElementById("openLetter");
+    function two(n) {
+      n = n < 0 ? 0 : n;
+      return n < 10 ? "0" + n : String(n);
+    }
+    function updateTimer() {
+      var diff = targetTime - Date.now();
+      var unlocked = diff <= 0;
+      if (diff < 0) diff = 0;
+      document.getElementById("d").textContent = two(Math.floor(diff / 86400000));
+      document.getElementById("h").textContent = two(Math.floor((diff / 3600000) % 24));
+      document.getElementById("m").textContent = two(Math.floor((diff / 60000) % 60));
+      document.getElementById("s").textContent = two(Math.floor((diff / 1000) % 60));
+      openBtn.disabled = !unlocked;
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    var overlay = document.getElementById("overlay");
+    openBtn.onclick = function () {
+      if (Date.now() >= targetTime) {
+        overlay.className = "overlay show";
+      }
+    };
+    document.getElementById("closeLetter").onclick = function () {
+      overlay.className = "overlay";
+    };
+  </script>
+</body>
+</html>
